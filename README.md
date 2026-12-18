@@ -25,15 +25,19 @@ tab at the bottom.
 
 The artwork was generated as a 1024×1024 illustration, inspected visually
 for correct lettering and composition, then converted to a 256-colour
-palette PNG (390,632 bytes, well under the 1 MiB gate) with no visible
-loss for this flat-colour design.
+palette PNG (390,670 bytes, well under the 1 MiB gate) with no visible
+loss for this flat-colour design. `main.ts` grades that palette
+deterministically — a saturation lift so the burnt orange and teal pop,
+plus slightly deepened shadows under the cream ring — and marks the
+result with a `tEXt` chunk so re-running on the graded file is a no-op.
 
 ## Run
 
-Node 22, no dependencies, no network. The program copies the bundled
-`entry.png` (resolved relative to `main.ts`) into
-`$MAKEFUN_OUTPUT_DIR/entry.png`, after checking the PNG signature, the
-1024×1024 dimensions and the 1 MiB size limit:
+Node 22, no dependencies, no network. The program grades the bundled
+`entry.png` palette (resolved relative to `main.ts`) and writes the
+result atomically to `$MAKEFUN_OUTPUT_DIR/entry.png`, after checking the
+PNG signature, every chunk CRC, the 1024×1024 dimensions and the 1 MiB
+size limit:
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/output node main.ts
